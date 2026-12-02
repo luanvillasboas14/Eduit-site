@@ -97,8 +97,18 @@ export interface Polo {
   openingHours: string;
   mapsUrl: string;
   image?: string;
-  gallery?: string[];
+  /** Recorte da foto de capa (CSS object-position). Padrão: centro. */
+  imagePosition?: string;
+  /** Fotos internas do polo (recepção, salas, laboratório...). */
+  gallery?: PoloPhoto[];
   featured?: boolean;
   hubEad?: boolean;
+  /** Polo recém-aberto: ainda sem avaliações do Google para mostrar. */
+  isNew?: boolean;
+}
+
+export interface PoloPhoto {
+  src: string;
+  label: string;
 }
 

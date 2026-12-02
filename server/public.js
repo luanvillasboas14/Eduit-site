@@ -42,6 +42,9 @@ export const STATIC_PATHS = [
   '/polo-cruzeiro-do-sul-santana-2',
   '/polo-cruzeiro-do-sul-vila-mariana',
   '/polo-freguesia-do-o',
+  '/polo-vila-gustavo',
+  '/polo-sao-mateus',
+  '/polo-cidade-ademar-cupece',
 ];
 
 function siteOrigin() {

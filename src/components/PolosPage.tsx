@@ -194,6 +194,7 @@ export const PolosPage: React.FC<PolosPageProps> = ({
                         loading="lazy"
                         referrerPolicy="no-referrer"
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        style={{ objectPosition: polo.imagePosition ?? 'center' }}
                       />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center bg-slate-800 text-slate-500">
@@ -241,7 +242,7 @@ export const PolosPage: React.FC<PolosPageProps> = ({
                     <div className="space-y-2.5 pt-2 border-t border-slate-800/80 text-xs text-slate-300">
                       <div className="flex items-start gap-2.5">
                         <MapPin className="w-4 h-4 text-yellow-400 shrink-0 mt-0.5" />
-                        <span className="leading-relaxed">{polo.address} - CEP: {polo.zipCode}</span>
+                        <span className="leading-relaxed">{polo.address}{polo.zipCode ? ` - CEP: ${polo.zipCode}` : ''}</span>
                       </div>
 
                       {/* Acadêmico e Comercial */}

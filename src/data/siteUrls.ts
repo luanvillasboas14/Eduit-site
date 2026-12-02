@@ -133,6 +133,9 @@ export const POLO_SLUGS: Record<string, string> = {
   'polo-santana': 'polo-cruzeiro-do-sul-santana-2',
   'polo-vila-mariana': 'polo-cruzeiro-do-sul-vila-mariana',
   'polo-freguesia-do-o': 'polo-freguesia-do-o',
+  'polo-vila-gustavo': 'polo-vila-gustavo',
+  'polo-sao-mateus': 'polo-sao-mateus',
+  'polo-cidade-ademar-cupece': 'polo-cidade-ademar-cupece',
 };
 
 export const POLO_PATHS = Object.values(POLO_SLUGS).map((slug) => `/${slug}`);

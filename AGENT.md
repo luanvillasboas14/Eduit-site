@@ -1,3 +1,10 @@
+### 2026-12-02 - Polos Vila Gustavo, São Mateus e Cidade Ademar com galeria
+
+- **Decisão:** Três polos novos entram na lista com foto de fachada e galeria de fotos internas (`gallery`). As fotos ficam em WebP em `public/polos/<slug>/`. `imagePosition` acerta o recorte das fachadas em retrato.
+- **Contexto:** As fotos internas dos polos novos chegaram em ZIP/RAR. As páginas de polo só mostravam uma foto.
+- **Alternativas descartadas:** Coordenadas aproximadas para o mapa (o mapa usa o endereço completo quando não há coordenadas). Inventar CEP ou número que não estava confirmado.
+- **Impacto:** Polos com `isNew` não mostram o bloco de avaliações do Google. São Mateus está sem número e sem CEP, e Cidade Ademar está sem CEP. Os dois endereços vieram das fotos. Completar em `src/data/polos.ts` quando a equipe confirmar.
+
 ### 2026-11-12 - Pré-renderização no Express, prova em graduação
 
 - **Decisão:** O Express injeta title, description, canonical e o conteúdo da URL no HTML de `/graduacao` e `/graduacao-cruzeiro/:slug`, lendo o mesmo Postgres da API. O React continua em `createRoot` e substitui o `#root` depois do JavaScript. URL desconhecida, ou curso inexistente, responde HTTP 404. As outras rotas seguem o shell atual.

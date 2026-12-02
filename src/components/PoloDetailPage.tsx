@@ -7,6 +7,7 @@ import { Seo } from './Seo';
 import { trackFormSubmit } from '../lib/analytics';
 import { POLOS_DATA } from '../data/polos';
 import { PoloGoogleReviews } from './PoloGoogleReviews';
+import { PoloGallery } from './PoloGallery';
 import { formatPhoneBR, submitLead, validateLeadContact } from '../lib/leads';
 import {
   MapPin,
@@ -224,7 +225,7 @@ export const PoloDetailPage: React.FC<PoloDetailPageProps> = ({
                         {polo.address}
                       </p>
                       <p className="text-slate-400 text-[11px]">
-                        {polo.neighborhood} - {polo.city}/{polo.state} • CEP {polo.zipCode}
+                        {polo.neighborhood} - {polo.city}/{polo.state}{polo.zipCode ? ` • CEP ${polo.zipCode}` : ''}
                       </p>
                     </div>
                   </div>
@@ -323,6 +324,7 @@ export const PoloDetailPage: React.FC<PoloDetailPageProps> = ({
                     loading="lazy"
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover"
+                    style={{ objectPosition: polo.imagePosition ?? 'center' }}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
                   <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-white text-xs">
@@ -344,6 +346,10 @@ export const PoloDetailPage: React.FC<PoloDetailPageProps> = ({
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                 Estrategicamente situado em <strong>{polo.city}</strong> ({polo.neighborhood}), o polo oferece facilidade de acesso para esclarecimento de dúvidas sobre matrículas, entrega de documentos, suporte aos estudos e realização de avaliações presenciais.
               </p>
+
+              {polo.gallery && polo.gallery.length > 0 && (
+                <PoloGallery poloName={polo.name} photos={polo.gallery} />
+              )}
 
               <div className="border-t border-slate-100 pt-6">
                 <div className="flex items-center justify-between mb-4">
@@ -438,7 +444,7 @@ export const PoloDetailPage: React.FC<PoloDetailPageProps> = ({
             </div>
 
             {/* Google Reviews Section for this Polo */}
-            <PoloGoogleReviews polo={polo} onOpenConsultant={onOpenConsultant} />
+            {!polo.isNew && <PoloGoogleReviews polo={polo} onOpenConsultant={onOpenConsultant} />}
 
             {/* Featured Graduation Courses available at this Polo (Fluid Carousel) */}
             <div className="bg-white border border-slate-200 rounded-3xl p-5 sm:p-7 lg:p-8 shadow-sm space-y-5 overflow-hidden">
