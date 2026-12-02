@@ -3,7 +3,7 @@
 - **Decisão:** Três polos novos entram na lista com foto de fachada e galeria de fotos internas (`gallery`). As fotos ficam em WebP em `public/polos/<slug>/`. `imagePosition` acerta o recorte das fachadas em retrato.
 - **Contexto:** As fotos internas dos polos novos chegaram em ZIP/RAR. As páginas de polo só mostravam uma foto.
 - **Alternativas descartadas:** Coordenadas aproximadas para o mapa (o mapa usa o endereço completo quando não há coordenadas). Inventar CEP ou número que não estava confirmado.
-- **Impacto:** Polos com `isNew` não mostram o bloco de avaliações do Google. São Mateus está sem número e sem CEP, e Cidade Ademar está sem CEP. Os dois endereços vieram das fotos. Completar em `src/data/polos.ts` quando a equipe confirmar.
+- **Impacto:** Polos com `isNew` não mostram o bloco de avaliações do Google. Endereços e CEPs confirmados pela equipe em 2026-12-02.
 
 ### 2026-11-12 - Pré-renderização no Express, prova em graduação
 
