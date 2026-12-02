@@ -248,7 +248,7 @@ export const POLOS_DATA: Polo[] = [
     whatsapp: '5511987654321',
     email: '',
     openingHours: 'Segunda a Sexta: 09h às 18h',
-    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Av.+J%C3%BAlio+Buono%2C+1973%2C+Vila+Gustavo%2C+S%C3%A3o+Paulo+-+SP%2C+02201-001',
+    mapsUrl: 'https://www.google.com/maps/place/Av.+J%C3%BAlio+Buono,+1973+-+Vila+Gustavo,+S%C3%A3o+Paulo+-+SP,+02201-001/@-23.4822093,-46.6055667,15z/data=!4m6!3m5!1s0x94cef5e3a82211df:0x7ba2b4eceafab05c!8m2!3d-23.4829051!4d-46.5904029!16s%2Fg%2F11rhp47_t3?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D',
     image: '/polos/vila-gustavo/fachada.webp',
     imagePosition: 'center top',
     gallery: [
@@ -282,7 +282,7 @@ export const POLOS_DATA: Polo[] = [
     whatsapp: '5511987654321',
     email: '',
     openingHours: 'Segunda a Sexta: 09h às 18h',
-    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Av.+Mateo+Bei%2C+1589%2C+S%C3%A3o+Mateus%2C+S%C3%A3o+Paulo+-+SP%2C+03949-011',
+    mapsUrl: 'https://www.google.com/maps/place/Av.+Mateo+Bei,+1589+-+Cidade+S%C3%A3o+Mateus,+S%C3%A3o+Paulo+-+SP,+03949-100/@-23.5968988,-46.4894058,17z/data=!3m1!4b1!4m6!3m5!1s0x94ce67cf52b2b087:0x9d5a324f8e7112bf!8m2!3d-23.5968988!4d-46.4868255!16s%2Fg%2F11c10cp52h?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D',
     image: '/polos/sao-mateus/fachada.webp',
     imagePosition: 'center 18%',
     gallery: [
@@ -313,7 +313,7 @@ export const POLOS_DATA: Polo[] = [
     whatsapp: '5511987654321',
     email: '',
     openingHours: 'Segunda a Sexta: 09h às 18h',
-    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Av.+Cupec%C3%AA%2C+3501%2C+Cidade+Ademar%2C+S%C3%A3o+Paulo+-+SP%2C+04366-000',
+    mapsUrl: 'https://www.google.com/maps/place/Av.+Cupec%C3%AA,+3501+-+Jardim+Prud%C3%AAncia,+S%C3%A3o+Paulo+-+SP,+04365-001/data=!4m2!3m1!1s0x94ce5ab55091919d:0x43e41d9e055b4d2d',
     image: '/polos/cidade-ademar-cupece/fachada.webp',
     imagePosition: 'center 18%',
     gallery: [
