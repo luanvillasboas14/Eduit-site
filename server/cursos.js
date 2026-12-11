@@ -40,6 +40,20 @@ function withLocalImage(row) {
   return { ...source, imagem: localImage(source.imagem) };
 }
 
+// A modalidade exibida vem da primeira oferta (a mesma que a página do curso mostra);
+// cursos.modalidade fica só como fallback para cursos sem oferta.
+const MODALIDADE_SQL = `
+    COALESCE(
+      (
+        SELECT o2.modalidade
+        FROM curso_ofertas o2
+        WHERE o2.curso_id = c.id AND NULLIF(o2.modalidade, '') IS NOT NULL
+        ORDER BY o2.id
+        LIMIT 1
+      ),
+      c.modalidade
+    ) AS modalidade`;
+
 const SELECT_LIST = `
   SELECT
     c.id,
@@ -54,7 +68,7 @@ const SELECT_LIST = `
     c.url_path,
     c.formacao,
     c.duracao,
-    c.modalidade,
+    ${MODALIDADE_SQL},
     c.preco,
     c.img_alt,
     c.featured
@@ -75,7 +89,7 @@ const SELECT_DETAIL = `
     c.url_path,
     c.formacao,
     c.duracao,
-    c.modalidade,
+    ${MODALIDADE_SQL},
     c.preco,
     c.meta_title,
     c.meta_description,
