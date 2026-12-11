@@ -294,7 +294,15 @@ def sync_wix_graduacao(cur, rows: list[dict[str, str]]) -> tuple[int, list[str]]
               url_path = COALESCE(%(url_path)s, url_path),
               formacao = COALESCE(%(formacao)s, formacao),
               duracao = %(duracao)s,
-              modalidade = %(modalidade)s,
+              -- a modalidade da oferta (a que a página do curso mostra) prevalece sobre o Wix
+              modalidade = COALESCE(
+                (
+                  SELECT o.modalidade FROM curso_ofertas o
+                  WHERE o.curso_id = %(id)s AND NULLIF(o.modalidade, '') IS NOT NULL
+                  ORDER BY o.id LIMIT 1
+                ),
+                %(modalidade)s
+              ),
               meta_title = COALESCE(%(meta_title)s, meta_title),
               meta_description = COALESCE(%(meta_description)s, meta_description),
               img_alt = COALESCE(%(img_alt)s, img_alt),
