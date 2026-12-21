@@ -1,7 +1,7 @@
 import React, { Suspense, lazy, useState, useEffect } from 'react';
 import { Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { Header } from './components/Header';
-import { Hero } from './components/Hero';
+import { CampaignBanner } from './components/CampaignBanner';
 import { FeaturedCourses } from './components/FeaturedCourses';
 import { EntryMethodsSection } from './components/EntryMethodsSection';
 import { NewsSection } from './components/NewsSection';
@@ -146,11 +146,7 @@ export default function App() {
             element={
               <>
                 <Seo {...homeSeo} path={PATHS.home} />
-                <Hero
-                  onOpenConsultant={() => handleOpenConsultant()}
-                  onExploreCourses={() => navigate(PATHS.graduacao)}
-                  onOpenVideo={() => setIsVideoOpen(true)}
-                />
+                <CampaignBanner onOpenConsultant={() => handleOpenConsultant()} />
                 <FeaturedCourses
                   onSelectCourse={handleSelectCourse}
                   onOpenConsultant={() => handleOpenConsultant()}
