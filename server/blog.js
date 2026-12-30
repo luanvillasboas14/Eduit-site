@@ -6,7 +6,10 @@ import { pool } from './db.js';
 
 /**
  * Blog no Postgres do site (site_anhanguera), o mesmo banco dos cursos.
- * Na primeira subida, cria a tabela e carrega server/blog-seed.json se ela estiver vazia.
+ * Quem escreve é o Subir Blog do painel (dcz-crm-sync); o site só lê.
+ * Na primeira subida, cria as tabelas e carrega server/blog-seed.json uma única vez
+ * (marcado em blog_seed), para nunca trazer de volta um post apagado no painel.
+ * Capas enviadas pelo painel ficam em blog_imagens e saem em /api/blog/imagem/<arquivo>.
  */
 
 const SEED_PATH = join(dirname(fileURLToPath(import.meta.url)), 'blog-seed.json');
@@ -36,7 +39,19 @@ CREATE TABLE IF NOT EXISTS blog_posts (
 );
 CREATE INDEX IF NOT EXISTS blog_posts_category_idx ON blog_posts (category);
 CREATE INDEX IF NOT EXISTS blog_posts_is_featured_idx ON blog_posts (is_featured);
+CREATE TABLE IF NOT EXISTS blog_imagens (
+  arquivo text PRIMARY KEY,
+  mime text NOT NULL,
+  dados bytea NOT NULL,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE TABLE IF NOT EXISTS blog_seed (
+  versao text PRIMARY KEY,
+  aplicado_em timestamptz NOT NULL DEFAULT now()
+);
 `;
+
+const SEED_VERSION = '2026-12-30-supabase';
 
 const SEED_COLUMNS = [
   'id',
@@ -64,12 +79,18 @@ export function ensureBlogTable() {
   if (!ready) {
     ready = (async () => {
       await pool.query(SCHEMA_SQL);
-      const { rows } = await pool.query('SELECT count(*)::int AS n FROM blog_posts');
-      if (rows[0].n > 0) return;
       const posts = JSON.parse(await readFile(SEED_PATH, 'utf8'));
       const client = await pool.connect();
       try {
         await client.query('BEGIN');
+        const marked = await client.query(
+          'INSERT INTO blog_seed (versao) VALUES ($1) ON CONFLICT (versao) DO NOTHING RETURNING versao',
+          [SEED_VERSION],
+        );
+        if (marked.rowCount === 0) {
+          await client.query('ROLLBACK');
+          return;
+        }
         const placeholders = SEED_COLUMNS.map((_, i) => `$${i + 1}`).join(', ');
         const sql = `INSERT INTO blog_posts (${SEED_COLUMNS.join(', ')}) VALUES (${placeholders}) ON CONFLICT (id) DO NOTHING`;
         for (const post of posts) {
@@ -112,11 +133,31 @@ export function createBlogRouter() {
     try {
       await ensureBlogTable();
       const { rows } = await pool.query(`SELECT ${LIST_COLUMNS} FROM blog_posts`);
-      res.setHeader('Cache-Control', 'public, max-age=300');
+      res.setHeader('Cache-Control', 'public, max-age=60');
       res.json(rows);
     } catch (error) {
       console.error('blog list', error);
       res.status(500).json({ error: 'Falha ao ler o blog' });
+    }
+  });
+
+  router.get('/imagem/:arquivo', async (req, res) => {
+    try {
+      await ensureBlogTable();
+      const { rows } = await pool.query('SELECT mime, dados FROM blog_imagens WHERE arquivo = $1', [
+        req.params.arquivo,
+      ]);
+      if (!rows[0]) {
+        res.status(404).end();
+        return;
+      }
+      res.setHeader('Content-Type', rows[0].mime);
+      res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+      res.setHeader('X-Content-Type-Options', 'nosniff');
+      res.end(rows[0].dados);
+    } catch (error) {
+      console.error('blog imagem', error);
+      res.status(500).end();
     }
   });
 
@@ -132,7 +173,7 @@ export function createBlogRouter() {
          LIMIT $3`,
         [req.params.id, category, limit],
       );
-      res.setHeader('Cache-Control', 'public, max-age=300');
+      res.setHeader('Cache-Control', 'public, max-age=60');
       res.json(rows);
     } catch (error) {
       console.error('blog related', error);
@@ -148,7 +189,7 @@ export function createBlogRouter() {
         res.status(404).json({ error: 'Post não encontrado' });
         return;
       }
-      res.setHeader('Cache-Control', 'public, max-age=300');
+      res.setHeader('Cache-Control', 'public, max-age=60');
       res.json(rows[0]);
     } catch (error) {
       console.error('blog post', error);
