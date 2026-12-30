@@ -1,6 +1,6 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { NewsArticle } from '../types';
-import { fetchBlogPosts } from '../lib/supabase';
+import { fetchBlogPosts } from '../lib/blog';
 import { matchesAny } from '../lib/text';
 import { trackSearch } from '../lib/analytics';
 import { directCoverUrl } from '../lib/articleHtml';

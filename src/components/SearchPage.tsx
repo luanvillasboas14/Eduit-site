@@ -5,7 +5,7 @@ import { Course, NewsArticle, Polo } from '../types';
 import { PATHS, isPostgradCourse } from '../data/siteUrls';
 import { POLOS_DATA } from '../data/polos';
 import { previewText, useCourses } from '../lib/courses';
-import { fetchBlogPosts } from '../lib/supabase';
+import { fetchBlogPosts } from '../lib/blog';
 import { compareCoursesBySearch, courseSearchScore, matchesAny } from '../lib/text';
 import { trackSearch } from '../lib/analytics';
 import { seoForPath } from '../lib/seo';

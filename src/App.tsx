@@ -11,7 +11,7 @@ import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import { ScrollToTopButton } from './components/ScrollToTopButton';
 
 import { Course, NewsArticle, Polo } from './types';
-import { fetchBlogPost } from './lib/supabase';
+import { fetchBlogPost } from './lib/blog';
 import { fetchCourseBySlug } from './lib/courses';
 import { captureGclidFromUrl } from './lib/leads';
 import { initAnalytics, trackCta, trackCourseClick, trackPageView, trackPoloClick } from './lib/analytics';

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { NewsArticle } from '../types';
-import { fetchBlogPosts } from '../lib/supabase';
+import { fetchBlogPosts } from '../lib/blog';
 import { directCoverUrl } from '../lib/articleHtml';
 import { wixBlogCategoryLabel } from '../data/siteUrls';
 import { ArrowRight, Clock, Calendar, HelpCircle } from 'lucide-react';

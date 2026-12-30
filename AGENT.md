@@ -1,3 +1,10 @@
+### 2026-12-30 - Blog no Postgres do site, fora do Supabase
+
+- **Decisão:** O blog passa a vir de `/api/blog`, servido pelo Express a partir da tabela `blog_posts` do Postgres `site_anhanguera`, o mesmo banco dos cursos. Na primeira subida o servidor cria a tabela e carrega `server/blog-seed.json` (229 posts copiados do Supabase em 2026-12-30). As capas que estavam no Storage do Supabase foram baixadas para `public/blog-imagens/`.
+- **Contexto:** O projeto Supabase do blog foi pausado e o blog ficou vazio, porque o front lia o Supabase direto do navegador e escondia o erro.
+- **Alternativas descartadas:** Levar para o Supabase `cruzeiro_csv` (guarda dados de alunos e exigiria uma chave pública no site). Manter os posts só num JSON no código (cada post novo exigiria deploy).
+- **Impacto:** Some `/api/site-config` e as variáveis `VITE_SUPABASE_*`. Post novo precisa ser gravado em `blog_posts` do `site_anhanguera`; o que for gravado no Supabase não aparece mais no site. As imagens dos posts antigos ainda vêm de `static.wixstatic.com`.
+
 ### 2026-12-02 - Polos Vila Gustavo, São Mateus e Cidade Ademar com galeria
 
 - **Decisão:** Três polos novos entram na lista com foto de fachada e galeria de fotos internas (`gallery`). As fotos ficam em WebP em `public/polos/<slug>/`. `imagePosition` acerta o recorte das fachadas em retrato.

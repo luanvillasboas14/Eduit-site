@@ -1,4 +1,5 @@
 import { pool } from './db.js';
+import { blogPostIds } from './blog.js';
 
 export const STATIC_PATHS = [
   '/',
@@ -163,16 +164,8 @@ async function courseUrls() {
 }
 
 async function blogUrls() {
-  const url = (process.env.VITE_SUPABASE_URL || '').replace(/\/rest\/v1\/?$/, '');
-  const key = process.env.VITE_SUPABASE_ANON_KEY;
-  if (!url || !key) return [];
   try {
-    const response = await fetch(`${url}/rest/v1/blog_posts?select=id`, {
-      headers: { apikey: key, Authorization: `Bearer ${key}` },
-    });
-    if (!response.ok) return [];
-    const rows = await response.json();
-    return Array.isArray(rows) ? rows.map((row) => `/post/${row.id}`) : [];
+    return (await blogPostIds()).map((id) => `/post/${id}`);
   } catch (error) {
     console.error('sitemap blog', error);
     return [];
@@ -180,12 +173,6 @@ async function blogUrls() {
 }
 
 export function attachPublicRoutes(app) {
-  app.get('/api/site-config', (_req, res) => {
-    const supabaseUrl = (process.env.VITE_SUPABASE_URL || '').replace(/\/rest\/v1\/?$/, '');
-    const supabaseAnonKey = process.env.VITE_SUPABASE_ANON_KEY || '';
-    res.json({ supabaseUrl, supabaseAnonKey });
-  });
-
   app.get('/robots.txt', (_req, res) => {
     const origin = siteOrigin();
     res

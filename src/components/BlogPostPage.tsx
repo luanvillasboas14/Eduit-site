@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { NewsArticle } from '../types';
-import { fetchRelatedPosts } from '../lib/supabase';
+import { fetchRelatedPosts } from '../lib/blog';
 import { BlogArticleBody } from './BlogArticleBody';
 import { directCoverUrl } from '../lib/articleHtml';
 import { wixBlogCategoryLabel } from '../data/siteUrls';
